@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIMATEN - Sistem Informasi Manajemen Tenaga Medis</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HALAMAN LOGIN -->
+  <section id="loginPage" class="login-page">
+    <div class="login-left">
+      <div class="login-illustration">
+        <svg viewBox="0 0 220 220" role="img" aria-label="Ilustrasi gedung kesehatan">
+          <path d="M35 190V80h150v110" fill="none" stroke="#789F94" stroke-width="9" stroke-linejoin="round"/>
+          <path d="M85 80V45h50v35" fill="none" stroke="#789F94" stroke-width="9"/>
+          <path d="M103 18h14v17h17v14h-17v17h-14V49H86V35h17z" fill="#789F94"/>
+          <path d="M55 105h25v25H55zm85 0h25v25h-25zm-85 42h25v25H55zm85 0h25v25h-25z" fill="#789F94"/>
+          <path d="M95 190v-42h30v42" fill="none" stroke="#789F94" stroke-width="7"/>
+        </svg>
+      </div>
+      <h1>SIMATEN</h1>
+      <p>Sistem Informasi Manajemen<br>Tenaga Medis Puskesmas<br>Kresek - Tangerang</p>
+    </div>
+
+    <div class="login-right">
+      <div class="login-logo">
+        <div class="logo-symbol">
+                   <span>✚</span>
+
+            <small>SIMATEN</small>
+        </div>
+      </div>
+      <h2>LOGIN</h2>
+      <p class="login-subtitle">Silakan masuk menggunakan akun Anda</p>
+
+      <form id="loginForm">
+        <div class="login-input">
+          <span>♙</span>
+          <input id="loginEmail" type="email" placeholder="Email" autocomplete="username" required>
+        </div>
+        <div class="login-input">
+          <span>▣</span>
+          <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password" required>
+          <button type="button" id="togglePassword" aria-label="Tampilkan password">◉</button>
+        </div>
+        <p id="loginError" class="login-error" role="alert"></p>
+        <button type="submit" class="login-button">Masuk</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- APLIKASI UTAMA -->
+  <div id="app" class="app hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="medical-mark">✚</div>
+        <h2>SIMATEN</h2>
+      </div>
+
+      <nav class="navigation">
+        <button class="nav-item active admin-only" data-page="dashboard">
+          <span>▦</span> Dashboard
+        </button>
+
+        <button class="nav-item admin-only" data-page="data">
+          <span>♧</span> Data Tenaga Medis
+        </button>
+
+        <button class="nav-item" data-page="jadwal">
+          <span>▤</span> Jadwal Pelayanan
+        </button>
+
+        <button class="nav-item" data-page="absensi">
+          <span>☑</span> Absensi
+        </button>
+
+        <button class="nav-item admin-only" data-page="laporan">
+          <span>▥</span> Laporan
+        </button>
+
+        <button class="nav-item" data-page="profile">
+          <span>♙</span> Profile
+        </button>
+      </nav>
+
+      <button id="logoutBtn" class="logout-button">
+        <span>⇥</span> LOG OUT
+      </button>
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <main class="main-content">
+
+      <!-- HEADER -->
+      <header class="topbar">
+        <div class="topbar-left"></div>
+
+        <div class="user-menu">
+          <span class="user-avatar" id="headerAvatar">
+            <img id="headerPhoto" class="hidden" alt="Foto profil pengguna">
+            <span class="avatar-fallback">♙</span>
+          </span>
+          <span id="headerName">Admin</span>
+        </div>
+      </header>
+
+      <div class="page-container">
+
+        <!-- DASHBOARD ADMIN -->
+       <!-- DASHBOARD ADMIN -->
+<section id="dashboard" class="page active admin-only">
+
+  <div class="page-heading">
+    <h1>Dashboard</h1>
+    <p>Informasi tenaga medis Puskesmas Kresek</p>
+  </div>
+
+  <div class="stats-grid">
+
+    <div class="stat-card clickable-stat"
+         data-dashboard-category="all"
+         role="button"
+         tabindex="0">
+      <div class="stat-icon">♧</div>
+      <p>Total Tenaga Medis</p>
+      <h2 id="totalStaff">35</h2>
+    </div>
+
+    <div class="stat-card clickable-stat"
+         data-dashboard-category="Dokter"
+         role="button"
+         tabindex="0">
+      <div class="stat-icon">♙</div>
+      <p>Dokter</p>
+      <h2 id="totalDoctor">3</h2>
+    </div>
+
+    <div class="stat-card clickable-stat"
+         data-dashboard-category="Perawat & Bidan"
+         role="button"
+         tabindex="0">
+      <div class="stat-icon">⚕</div>
+      <p>Perawat &amp; Bidan</p>
+      <h2 id="totalNurse">15</h2>
+    </div>
+
+    <div class="stat-card clickable-stat"
+         data-dashboard-category="Staff"
+         role="button"
+         tabindex="0">
+      <div class="stat-icon">♧</div>
+      <p>Staff</p>
+      <h2 id="totalOther">17</h2>
+    </div>
+
+  </div>
+
+  <div class="dashboard-grid">
+
+    <div class="content-card">
+      <div class="card-heading">
+        <h3>Kehadiran Hari Ini</h3>
+        <span id="dashboardDate"></span>
+      </div>
+      <div id="dashboardAttendance" class="dashboard-list">
+        Belum ada data absensi.
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="card-heading">
+        <h3>Jadwal Pelayanan Hari Ini</h3>
+        <button class="text-button" data-go="jadwal">
+          Lihat Semua →
+        </button>
+      </div>
+      <div id="dashboardSchedule" class="dashboard-list">
+        Belum ada jadwal pelayanan.
+      </div>
+    </div>
+
+  </div>
+</section>
+         
+
+        <!-- DATA TENAGA MEDIS -->
+        <section id="data" class="page admin-only">
+
+          <div class="page-heading">
+            <h1>Data Tenaga Medis</h1>
+            <p>Kelola informasi dan akun tenaga medis.</p>
+          </div>
+
+          <div class="section-toolbar">
+
+            <div class="search-filter">
+
+              <div class="search-box">
+                <span>⌕</span>
+                <input type="search" id="searchStaff" placeholder="Cari Nama">
+              </div>
+
+              <select id="filterProfession">
+                <option value="">Semua Profesi</option>
+                <option value="Dokter">Dokter</option>
+                <option value="Perawat">Perawat</option>
+                <option value="Bidan">Bidan</option>
+                <option value="Staff">Staff</option>
+              </select>
+
+            </div>
+
+            <button id="addStaffBtn" class="primary-button">
+              ＋ Tambah Data
+            </button>
+
+          </div>
+
+          <div class="table-card">
+            <table id="staffTable"></table>
+          </div>
+
+          <div id="staffPagination" class="pagination"></div>
+
+        </section>
+
+        <!-- JADWAL PELAYANAN -->
+        <section id="jadwal" class="page">
+
+          <div class="page-heading">
+            <h1>Jadwal Pelayanan</h1>
+            <p>Informasi jadwal pelayanan tenaga medis.</p>
+          </div>
+
+          <div class="section-toolbar">
+
+            <div class="date-filter">
+              <label for="scheduleDay">Pilih Hari</label>
+              <select id="scheduleDay">
+                <option value="">Semua Hari</option>
+                <option>Senin</option>
+                <option>Selasa</option>
+                <option>Rabu</option>
+                <option>Kamis</option>
+                <option>Jumat</option>
+                <option>Sabtu</option>
+              </select>
+            </div>
+
+            <button id="addScheduleBtn" class="primary-button admin-only">
+              ＋ Tambah Jadwal
+            </button>
+
+          </div>
+
+          <div class="table-card">
+            <table id="scheduleTable"></table>
+          </div>
+
+        </section>
+
+        <!-- ABSENSI -->
+        <section id="absensi" class="page">
+
+          <div class="page-heading">
+            <h1>Absensi</h1>
+            <p>Kelola dan pantau kehadiran tenaga medis.</p>
+          </div>
+
+          <div class="section-toolbar attendance-toolbar">
+
+            <div class="date-filter">
+              <label for="attendanceDate">Tanggal</label>
+              <input type="date" id="attendanceDate">
+            </div>
+
+            <div class="date-filter">
+              <label for="attendanceFilter">Filter Status</label>
+              <select id="attendanceFilter">
+                <option value="">Semua Status</option>
+                <option>Hadir</option>
+                <option>Sakit</option>
+                <option>Izin</option>
+                <option>Tanpa Keterangan</option>
+              </select>
+            </div>
+
+            <button id="addAttendanceBtn" class="primary-button">
+              ＋ Isi Absensi
+            </button>
+
+          </div>
+
+          <div class="stats-grid attendance-stats">
+
+            <div class="stat-card">
+              <div class="stat-icon">✓</div>
+              <p>Hadir</p>
+              <h2 id="presentCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon">▣</div>
+              <p>Sakit</p>
+              <h2 id="sickCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon">☷</div>
+              <p>Izin</p>
+              <h2 id="leaveCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon">⊗</div>
+              <p>Tanpa Keterangan</p>
+              <h2 id="absentCount">0</h2>
+            </div>
+
+          </div>
+
+          <div class="table-card">
+            <table id="attendanceTable"></table>
+          </div>
+
+        </section>
+
+        <!-- LAPORAN -->
+        <section id="laporan" class="page admin-only">
+
+          <div class="page-heading">
+            <h1>Laporan</h1>
+            <p>Ringkasan data tenaga medis dan tingkat kehadiran.</p>
+          </div>
+
+          <div class="report-filter">
+            <label for="reportMonth">Periode Laporan</label>
+            <input type="month" id="reportMonth">
+          </div>
+
+          <div class="report-top-grid">
+
+            <div class="report-total-card">
+              <div>
+                <p>Jumlah Tenaga Medis</p>
+                <h2 id="reportTotalStaff">35</h2>
+              </div>
+              <div class="report-total-icon">♧</div>
+            </div>
+
+            <div class="report-chart-card">
+              <h3>Berdasarkan Profesi</h3>
+
+              <div class="pie-layout">
+                <div id="pieChart" class="pie-chart"></div>
+                <div id="pieLegend" class="chart-legend"></div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="report-chart-card attendance-report">
+
+            <div class="card-heading">
+              <h3>Tingkat Kehadiran</h3>
+
+              <select id="attendanceChartMode">
+                <option value="daily">Per Hari</option>
+                <option value="weekly">Per Minggu</option>
+              </select>
+            </div>
+
+            <div id="barChart" class="bar-chart"></div>
+
+          </div>
+
+          <div class="report-chart-card">
+            <h3>Ringkasan Kehadiran</h3>
+            <div id="attendanceReportSummary" class="report-summary"></div>
+          </div>
+
+        </section>
+
+        <!-- PROFILE -->
+        <section id="profile" class="page">
+
+          <div class="page-heading">
+            <h1>Profile</h1>
+            <p>Informasi akun pengguna SIMATEN.</p>
+          </div>
+
+          <div class="profile-card">
+
+            <div class="profile-intro">
+
+              <div class="profile-avatar" id="profileAvatar">
+                <img id="profilePhoto" class="hidden" alt="Foto profil">
+                <span id="profilePhotoPlaceholder">♙</span>
+              </div>
+
+              <h2 id="profileName">Nama Pengguna</h2>
+              <p id="profileRole">Peran Pengguna</p>
+
+              <label class="photo-upload-button" for="profilePhotoInput">
+                ＋ Unggah Foto
+              </label>
+
+              <input
+                id="profilePhotoInput"
+                type="file"
+                accept="image/*"
+                class="visually-hidden"
+              >
+
+              <small class="photo-help">
+                Format gambar JPG, PNG, atau WebP. Maksimal 5 MB.
+              </small>
+
+            </div>
+
+            <form id="profileForm">
+
+              <div class="form-group">
+                <label for="editName">Nama</label>
+                <input id="editName" name="name" required>
+              </div>
+
+              <div class="form-group">
+                <label for="editEmail">Email</label>
+                <input id="editEmail" name="email" type="email" required>
+              </div>
+
+              <div class="form-group">
+                <label for="editProfession">Profesi</label>
+                <input
+                  id="editProfession"
+                  name="profession"
+                  readonly
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="editUnit">Unit Kerja</label>
+                <input id="editUnit" name="unit">
+              </div>
+
+              <div class="form-group">
+                <label for="editPassword">Password Baru</label>
+                <input
+                  id="editPassword"
+                  name="password"
+                  type="password"
+                  placeholder="Kosongkan jika tidak diubah"
+                  autocomplete="new-password"
+                >
+              </div>
+
+              <button type="submit" class="primary-button">
+                Simpan Perubahan
+              </button>
+
+            </form>
+
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL FORM -->
+  <div id="modalOverlay" class="modal-overlay">
+    <div class="modal-box">
+
+      <div class="modal-header">
+        <h2 id="modalTitle">Form Data</h2>
+        <button type="button" id="closeModal" class="close-button">×</button>
+      </div>
+
+      <form id="modalForm"></form>
+
+    </div>
+  </div>
+
+  <!-- MODAL DETAIL -->
+  <div id="detailOverlay" class="modal-overlay">
+    <div class="modal-box detail-box">
+
+      <div class="modal-header">
+        <h2 id="detailTitle">Detail</h2>
+        <button type="button" id="closeDetail" class="close-button">×</button>
+      </div>
+
+      <div id="detailContent"></div>
+
+    </div>
+  </div>
+
+  <!-- NOTIFIKASI -->
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
